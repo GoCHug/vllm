@@ -51,11 +51,11 @@ print("DESIGN_OK" if ok else "NEED_ADJUST")
 
 if "--gen" in sys.argv:
     import os
-    os.makedirs("log", exist_ok=True)  # 在 kvc/ 根目录执行, 产物直接落位 log/
-    with open("log/req_p.json", "w", encoding="utf-8") as f:
+    os.makedirs("scripts/curl", exist_ok=True)  # 在 kvc/ 根目录执行, 请求体落位 scripts/requests/ (本脚本同一目录)
+    with open("scripts/curl/req_p.json", "w", encoding="utf-8") as f:
         json.dump({"model": MODEL, "prompt": P_TEXT,
                    "max_tokens": 1, "temperature": 0, "ignore_eos": True}, f, ensure_ascii=False)
-    with open("log/req_r.json", "w", encoding="utf-8") as f:
+    with open("scripts/curl/req_r.json", "w", encoding="utf-8") as f:
         json.dump({"model": MODEL, "prompt": R_TEXT,
                    "max_tokens": MAX_TOKENS, "temperature": 0, "ignore_eos": True}, f, ensure_ascii=False)
-    print(f"WROTE log/req_p.json / log/req_r.json (max_tokens={MAX_TOKENS})")
+    print(f"WROTE scripts/curl/req_p.json / scripts/curl/req_r.json (max_tokens={MAX_TOKENS})")

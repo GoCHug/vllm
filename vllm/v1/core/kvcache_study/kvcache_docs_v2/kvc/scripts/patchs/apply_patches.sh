@@ -2,7 +2,7 @@
 # ==============================================================================
 # apply_patches.sh —— kvc 一键应用 8 个 [KVC] KVCache 调试补丁(v0.23.0 基线)
 #
-# 08 号补丁为 v2.3: 请求结束(TERM)不打印物理 cache, 而是把该请求在各 worker 的物理
+# 08 号补丁为 v2.5(一请求一子目录 + meta.group_size 块-行映射): 请求结束(TERM)不打印物理 cache, 而是把该请求在各 worker 的物理
 #   KV 块整块(含未写槽位, .cpu().clone() 位级快照)原样 torch.save 归档为 .pt,
 #   归档时打横幅式两行日志(======== 开始/完成保存物理tensor ========)。
 #   env 开关: KVC_SAVE_KV=1 启用(默认关, 零侵入); KVC_SAVE_DIR 输出目录。
@@ -17,7 +17,7 @@
 #   Phase 1  dry-run 预检 8 补丁(任一失败则不落盘)
 #   Phase 2  patch -p1 应用(01~07 -> vllm, 08 -> vllm-ascend)
 #   Phase 3  验证: [KVC] 计数(174 行 = vllm 155 + vllm-ascend 19) + py_compile
-#   Phase 4  [KVS] 归档开关提示(scripts/start.sh 会自动导出)
+#   Phase 4  [KVS] 归档开关提示(scripts/server/start.sh 会自动导出)
 #
 # 注意:
 #   - vllm 0.23.0 + vllm-ascend 0.23.0 基线 8/8 干净命中(容器实测通过)
@@ -40,7 +40,7 @@ VLLM_FILES=(
 )
 ASCEND_FILES=(vllm_ascend/worker/model_runner_v1.py)
 EXPECT=(5 10 29 58 17 18 18)
-ASCEND_EXPECT=19                 # 08 v2.3: KVS 归档 11 行(启用/LATE/开始保存横幅/完成保存横幅/FAIL/异常/注释) + L1 物理池 8 行 行数与v2.2相同
+ASCEND_EXPECT=19                 # 08 v2.5: KVS 归档 11 行(启用/LATE/开始保存横幅/完成保存横幅/FAIL/异常/注释) + L1 物理池 8 行 行数与 v2.3/v2.4 相同
 
 [ -d "$VLLM_DIR" ]        || { echo "[ERROR] vllm 仓库不存在: $VLLM_DIR (用 VLLM_DIR=... 指定)"; exit 1; }
 [ -d "$VLLM_ASCEND_DIR" ] || { echo "[ERROR] vllm-ascend 仓库不存在: $VLLM_ASCEND_DIR (用 VLLM_ASCEND_DIR=... 指定)"; exit 1; }
@@ -77,7 +77,7 @@ echo "== Phase 2: 应用 =="
 for f in "$PATCH_DIR"/0[1-7]_vllm_*.patch; do
   (cd "$VLLM_DIR" && patch -p1 < "$f" >/dev/null 2>&1) && echo "  applied: $(basename "$f")"
 done
-(cd "$VLLM_ASCEND_DIR" && patch -p1 < "$PATCH_DIR"/08_*.patch >/dev/null 2>&1) && echo "  applied: 08_vllm_ascend_*.patch (v2 归档版)"
+(cd "$VLLM_ASCEND_DIR" && patch -p1 < "$PATCH_DIR"/08_*.patch >/dev/null 2>&1) && echo "  applied: 08_vllm_ascend_*.patch (v2.5 块-行映射归档版)"
 
 echo "== Phase 3: 验证 =="
 bad=0; total=0
@@ -105,6 +105,6 @@ kvp_line=$(grep -c "def _kvc_kv_dump" "$VLLM_ASCEND_DIR/${ASCEND_FILES[0]}" || t
 
 echo "== Phase 4: 归档开关提示 =="
 echo "  kvc 实验的 TERM 归档由 env 控制:"
-echo "    KVC_SAVE_KV=1                    # 开启( scripts/start.sh 已自动导出 )"
+echo "    KVC_SAVE_KV=1                    # 开启( scripts/server/start.sh 已自动导出 )"
 echo "    KVC_SAVE_DIR=<目录>              # 输出目录(默认 log/tensors; start.sh 用 <工作区>/tensors)"
-echo "[DONE] 8 个补丁已应用并验证(08 为 v2 归档版)。"
+echo "[DONE] 8 个补丁已应用并验证(08 为 v2.5 块-行映射归档版)。"

@@ -16,7 +16,7 @@
 #
 # 版本不匹配的处理:
 #   若 08 目标文件残留旧版研究态(如 v1 打印版 / 中间实验版, 特征 def _kvc_kv_dump
-#   等), 而本套 08 为 v2.3 归档版 —— 反向 dry-run 必然 FAIL; 脚本会安全中止(未做
+#   等), 而本套 08 为 v2.5 归档版 —— 反向 dry-run 必然 FAIL; 脚本会安全中止(未做
 #   任何更改)并给出 git 恢复指引: 先备份该文件的研究态 diff, 再 checkout 还原
 #   基线, 然后重跑本脚本即可对其余补丁正常撤销。
 # ==============================================================================
@@ -76,7 +76,7 @@ preflight_one() {  # $1=repo $2=patch_file $3=target_rel $4=tag(=08 时启用版
     if [ "$tag" = "08" ]; then
       if grep -q "def _kvc_kv_dump" "$repo/$tgt" 2>/dev/null \
          || ! grep -q "def _kvc_kv_save" "$repo/$tgt" 2>/dev/null; then
-        echo "    诊断: $ASCEND_FILE 为旧版研究态(v1 打印版/中间实验版), 而本套 08 为 v2.3 归档版(19 行), 无法反向。"
+        echo "    诊断: $ASCEND_FILE 为旧版研究态(v1 打印版/中间实验版), 而本套 08 为 v2.5 归档版(19 行), 无法反向。"
         echo "    恢复指引(先备份研究态 diff 再还原基线, 然后重跑本脚本):"
         echo "      cd $repo && git diff -- $tgt > /tmp/kvc_08_researchstate_backup.diff"
         echo "      cd $repo && git checkout -- $tgt"
@@ -136,7 +136,7 @@ for i in 1 2 3 4 5 6 7; do
 done
 pf8=$(ls "$PATCH_DIR"/08_*.patch 2>/dev/null | head -1 || true)
 if [ -n "$pf8" ]; then
-  revert_one "$VLLM_ASCEND_DIR" "$pf8" "$ASCEND_FILE" " (v2.3 归档版)"
+  revert_one "$VLLM_ASCEND_DIR" "$pf8" "$ASCEND_FILE" " (v2.5 块-行映射归档版)"
 fi
 if [ "$R_FAIL" != 0 ]; then
   echo "[ERROR] Phase 2 有 $R_FAIL 项失败, 请人工检查。"
