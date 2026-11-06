@@ -3,3 +3,8 @@
 !*.log
 # （覆盖仓库根 .gitignore "Results" 段的 *.csv 全局忽略；msprobe statistics 对比结果允许入库）
 !kvcache_experiment/qwen35/scripts/msprobe/statistics/output/*.csv
+# msprobe tensor dump：原始大目录与 tar.gz 整包不入库（GitHub 单文件 100MB 上限拒收），
+# 入库改用 <100MB 分卷 *.tar.gz.part.NN（远端本地 cat part.00.. > xxx.tar.gz 即可复原）
+kvcache_experiment/qwen35/scripts/msprobe/tensor/1024_dump_tensor/
+kvcache_experiment/qwen35/scripts/msprobe/tensor/2048_dump_tensor/
+kvcache_experiment/qwen35/scripts/msprobe/tensor/*.tar.gz
