@@ -1,0 +1,14 @@
+vllm/v1/core/kvcache_study/.gitignore
+  h_84ea86c168828b 6-10
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "98fe2f731f3c35232e175600d65fa76b3c0cd8b8",
+  "prompts": {},
+  "humans": {
+    "h_84ea86c168828b": {
+      "author": "123 <123>"
+    }
+  }
+}
