@@ -106,7 +106,7 @@ def heat_expect(bundle, pool, blk):
 
 
 def file_json(href):
-    return json.loads((DATA / href).read_text())
+    return json.loads((DATA / href).read_text(encoding="utf-8"))
 
 
 def heat_array(fj, pool, blk):
@@ -437,8 +437,8 @@ def section_matrix():
     for qdir in sorted([x for x in lroot.iterdir()
                         if x.is_dir() and re.match(r"q\d+_p\dd\d", x.name)]):
         name = qdir.name
-        p_pc = (qdir / "p_pcm.txt").read_text(errors="ignore")
-        d_pc = (qdir / "d_pcm.txt").read_text(errors="ignore")
+        p_pc = (qdir / "p_pcm.txt").read_text(encoding="utf-8", errors="ignore")
+        d_pc = (qdir / "d_pcm.txt").read_text(encoding="utf-8", errors="ignore")
         cfg_p = last_line(p_pc, "CFG")
         cfg_d = last_line(d_pc, "CFG")
         sch_p = last_line(p_pc, "SCHED")
@@ -446,7 +446,7 @@ def section_matrix():
         alloc = last_line(d_pc, "ALLOC")
         xend = last_line(d_pc, "XFER-end")
         pfin = last_line(p_pc, "PFINISH")
-        d_tr_txt = (qdir / "d_transfer.txt").read_text(errors="ignore")
+        d_tr_txt = (qdir / "d_transfer.txt").read_text(encoding="utf-8", errors="ignore")
         took = re.findall(r"took ([\d.]+) ms", d_tr_txt)
 
         pOn = "enable_prefix_caching=True" in cfg_p
@@ -457,7 +457,7 @@ def section_matrix():
         recvTok = int(qnum(alloc, "external"))
         mib = round(int(qnum(xend, "bytes")) / 1048576.0, 1)
         repN = int(re.search(r"report_blocks=\[(\d+)\]", pfin).group(1))
-        rj = json.loads((qdir / "resp_r.json").read_text())
+        rj = json.loads((qdir / "resp_r.json").read_text(encoding="utf-8"))
         genTok = int(rj["usage"]["completion_tokens"])
 
         laws = [

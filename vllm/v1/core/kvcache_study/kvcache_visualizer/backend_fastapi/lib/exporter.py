@@ -332,7 +332,7 @@ def export_1p1d(root: Path, out: Path, with_heat: bool):
 # ------------------------------------------ 2.5) kvc 全流程(启动期+运行期)
 def _kvc_lines(path):
     out = []
-    for ln in path.read_text(errors="ignore").splitlines():
+    for ln in path.read_text(encoding="utf-8", errors="ignore").splitlines():
         m = re.search(r"INFO (\d\d-\d\d) (\d\d:\d\d:\d\d) \[[\w.]+\.py:\d+\] (.*)$", ln)
         if m:
             out.append({"t": m.group(2), "s": m.group(3)})
@@ -626,8 +626,8 @@ def export_matrix(root: Path):
     quads = []
     for qdir in sorted([x for x in lroot.iterdir()
                         if x.is_dir() and re.match(r"q\d+_p\dd\d", x.name)]):
-        p_pc = (qdir / "p_pcm.txt").read_text(errors="ignore")
-        d_pc = (qdir / "d_pcm.txt").read_text(errors="ignore")
+        p_pc = (qdir / "p_pcm.txt").read_text(encoding="utf-8", errors="ignore")
+        d_pc = (qdir / "d_pcm.txt").read_text(encoding="utf-8", errors="ignore")
         evs = parse_pcm_events(p_pc, "P") + parse_pcm_events(d_pc, "D")
         evs.sort(key=lambda e: e["t"])
 
@@ -662,15 +662,15 @@ def export_matrix(root: Path):
             seg = num_kv(xend, "segments")
             eff = num_kv(xend, "eff_GBps", float)
 
-        d_tr = (qdir / "d_transfer.txt").read_text(errors="ignore")
+        d_tr = (qdir / "d_transfer.txt").read_text(encoding="utf-8", errors="ignore")
         tookMs = pl(d_tr, r"took ([\d.]+) ms", float)
-        hitPctP = pl((qdir / "p_hitrate.txt").read_text(errors="ignore"),
+        hitPctP = pl((qdir / "p_hitrate.txt").read_text(encoding="utf-8", errors="ignore"),
                      r"Prefix cache hit rate: ([\d.]+)%", float)
-        hitPctD = pl((qdir / "d_hitrate.txt").read_text(errors="ignore"),
+        hitPctD = pl((qdir / "d_hitrate.txt").read_text(encoding="utf-8", errors="ignore"),
                      r"Prefix cache hit rate: ([\d.]+)%", float)
         genTok = None
         try:
-            rj = json.loads((qdir / "resp_r.json").read_text())
+            rj = json.loads((qdir / "resp_r.json").read_text(encoding="utf-8"))
             u = rj.get("usage", {})
             genTok = int(u.get("completion_tokens", 0))
         except Exception:
@@ -790,7 +790,7 @@ def _q35_responses(base: Path):
     if not p.is_file():
         return {}
     out, tag = {}, None
-    for ln in p.read_text(errors="ignore").splitlines():
+    for ln in p.read_text(encoding="utf-8", errors="ignore").splitlines():
         mt = re.search(r"\(tag:\s*([\w-]+)\)", ln)
         if mt:
             tag = mt.group(1)
