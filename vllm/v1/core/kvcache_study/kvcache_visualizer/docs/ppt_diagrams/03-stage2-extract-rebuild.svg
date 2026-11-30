@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img">
+<title>阶段二 · 挑取物理张量并重建「写入后」池</title>
+<desc>文件名即元数据：按算子族与槽位挑出 K/V 池、slot 索引与 conv 状态，再按槽位重建快照</desc>
+<rect width="1280" height="720" fill="#FFFFFF"/>
+<defs>
+<marker id="ar2E8B57" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2E8B57"/></marker>
+</defs>
+<text x="64.0" y="70.1" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="38.0" fill="#1F2430" font-weight="700" text-anchor="start">阶段二 · 挑取物理张量并重建「写入后」池</text>
+<text x="64.0" y="111.1" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="18.0" fill="#5B6270" text-anchor="start">文件名即元数据：按算子族与槽位挑出 K/V 池、slot 索引与 conv 状态，再按槽位重建快照</text>
+<rect x="1096.0" y="42.0" width="120.0" height="34.0" rx="17.0" fill="#EAF7EE" stroke="#2E8B57" stroke-width="2"/>
+<text x="1156.0" y="64.2" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="15.0" fill="#2E8B57" font-weight="700" text-anchor="middle">阶段二</text>
+<text x="64.0" y="697.3" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="13.0" fill="#5B6270" text-anchor="start">msprobe KVCache 可视化设计 · §4</text>
+<text x="1216.0" y="697.3" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="13.0" fill="#5B6270" text-anchor="end">05 / 10</text>
+<rect x="64.0" y="182.0" width="320.0" height="120.0" rx="14.0" fill="#EAF7EE" stroke="#2E8B57" stroke-width="2"/>
+<circle cx="102.0" cy="220.0" r="16.0" fill="#2E8B57" stroke="none" stroke-width="0"/>
+<text x="102.0" y="225.2" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="15.0" fill="#FFFFFF" font-weight="700" text-anchor="middle">①</text>
+<text x="126.0" y="215.1" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="18.0" fill="#2E8B57" font-weight="700" text-anchor="start">文件名解析</text>
+<text x="86.0" y="257.2" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="15.0" fill="#1F2430" text-anchor="start">算子.实例序.forward</text>
+<text x="86.0" y="281.2" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="15.0" fill="#1F2430" text-anchor="start">.kwargs.槽位.pt（单张量）</text>
+<rect x="480.0" y="182.0" width="320.0" height="120.0" rx="14.0" fill="#EAF7EE" stroke="#2E8B57" stroke-width="2"/>
+<circle cx="518.0" cy="220.0" r="16.0" fill="#2E8B57" stroke="none" stroke-width="0"/>
+<text x="518.0" y="225.2" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="15.0" fill="#FFFFFF" font-weight="700" text-anchor="middle">②</text>
+<text x="542.0" y="215.1" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="18.0" fill="#2E8B57" font-weight="700" text-anchor="start">正则分类挑取</text>
+<text x="502.0" y="257.2" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="15.0" fill="#1F2430" text-anchor="start">R-attn-write / R-gdn-conv</text>
+<text x="502.0" y="281.2" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="15.0" fill="#1F2430" text-anchor="start">R-attn-read（待核）</text>
+<rect x="896.0" y="182.0" width="320.0" height="120.0" rx="14.0" fill="#EAF7EE" stroke="#2E8B57" stroke-width="2"/>
+<circle cx="934.0" cy="220.0" r="16.0" fill="#2E8B57" stroke="none" stroke-width="0"/>
+<text x="934.0" y="225.2" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="15.0" fill="#FFFFFF" font-weight="700" text-anchor="middle">③</text>
+<text x="958.0" y="215.1" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="18.0" fill="#2E8B57" font-weight="700" text-anchor="start">挑出物理张量</text>
+<text x="918.0" y="257.2" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="15.0" fill="#1F2430" text-anchor="start">K/V 整池 · slot_indices</text>
+<text x="918.0" y="281.2" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="15.0" fill="#1F2430" text-anchor="start">conv_state · cache_indices</text>
+<rect x="896.0" y="392.0" width="320.0" height="120.0" rx="14.0" fill="#EAF7EE" stroke="#2E8B57" stroke-width="2"/>
+<circle cx="934.0" cy="430.0" r="16.0" fill="#2E8B57" stroke="none" stroke-width="0"/>
+<text x="934.0" y="435.2" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="15.0" fill="#FFFFFF" font-weight="700" text-anchor="middle">④</text>
+<text x="958.0" y="425.1" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="18.0" fill="#2E8B57" font-weight="700" text-anchor="start">重建「写入后」池</text>
+<text x="918.0" y="467.2" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="15.0" fill="#1F2430" text-anchor="start">clone 写前快照</text>
+<text x="918.0" y="491.2" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="15.0" fill="#1F2430" text-anchor="start">按 slot_indices 写入本步源</text>
+<rect x="480.0" y="392.0" width="320.0" height="120.0" rx="14.0" fill="#EAF7EE" stroke="#2E8B57" stroke-width="2"/>
+<circle cx="518.0" cy="430.0" r="16.0" fill="#2E8B57" stroke="none" stroke-width="0"/>
+<text x="518.0" y="435.2" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="15.0" fill="#FFFFFF" font-weight="700" text-anchor="middle">⑤</text>
+<text x="542.0" y="425.1" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="18.0" fill="#2E8B57" font-weight="700" text-anchor="start">交叉核验</text>
+<text x="502.0" y="467.2" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="15.0" fill="#1F2430" text-anchor="start">读快照一致 · slot 值域</text>
+<text x="502.0" y="491.2" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="15.0" fill="#1F2430" text-anchor="start">step0 零区 · conv 对齐</text>
+<rect x="64.0" y="392.0" width="320.0" height="120.0" rx="14.0" fill="#EAF7EE" stroke="#2E8B57" stroke-width="2"/>
+<circle cx="102.0" cy="430.0" r="16.0" fill="#2E8B57" stroke="none" stroke-width="0"/>
+<text x="102.0" y="435.2" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="15.0" fill="#FFFFFF" font-weight="700" text-anchor="middle">⑥</text>
+<text x="126.0" y="425.1" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="18.0" fill="#2E8B57" font-weight="700" text-anchor="start">领域模型</text>
+<text x="86.0" y="467.2" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="15.0" fill="#1F2430" text-anchor="start">step × 层 × 池 归一结构</text>
+<text x="86.0" y="491.2" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="15.0" fill="#1F2430" text-anchor="start">纯内存 dict，供归档</text>
+<line x1="384.0" y1="242.0" x2="480.0" y2="242.0" stroke="#2E8B57" stroke-width="2.2" marker-end="url(#ar2E8B57)"/>
+<line x1="800.0" y1="242.0" x2="896.0" y2="242.0" stroke="#2E8B57" stroke-width="2.2" marker-end="url(#ar2E8B57)"/>
+<line x1="1056.0" y1="302.0" x2="1056.0" y2="392.0" stroke="#2E8B57" stroke-width="2.2" marker-end="url(#ar2E8B57)"/>
+<line x1="896.0" y1="452.0" x2="800.0" y2="452.0" stroke="#2E8B57" stroke-width="2.2" marker-end="url(#ar2E8B57)"/>
+<line x1="480.0" y1="452.0" x2="384.0" y2="452.0" stroke="#2E8B57" stroke-width="2.2" marker-end="url(#ar2E8B57)"/>
+<rect x="64.0" y="548.0" width="1152.0" height="92.0" rx="12.0" fill="#FFF6E5" stroke="#B8791B" stroke-width="1.5"/>
+<text x="88.0" y="575.2" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="16.0" fill="#B8791B" font-weight="700" text-anchor="start">原地写的坑：dump 到的是「写入前」快照</text>
+<text x="88.0" y="605.8" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="15.0" fill="#1F2430" text-anchor="start">如果不重建，就会把上一步的池误当本步结果；重建后再用下一步读路径快照做 ground-truth 核验。</text>
+</svg>

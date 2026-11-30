@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img">
+<title>阶段三 · importer 数据流（2/2）</title>
+<desc>统计压缩并归档为逐 step JSON，manifest 只登记索引，verify 即时断言</desc>
+<rect width="1280" height="720" fill="#FFFFFF"/>
+<defs>
+<marker id="arC7CCD6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#C7CCD6"/></marker>
+</defs>
+<text x="64.0" y="70.1" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="38.0" fill="#1F2430" font-weight="700" text-anchor="start">阶段三 · importer 数据流（2/2）</text>
+<text x="64.0" y="111.1" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="18.0" fill="#5B6270" text-anchor="start">统计压缩并归档为逐 step JSON，manifest 只登记索引，verify 即时断言</text>
+<rect x="1096.0" y="42.0" width="120.0" height="34.0" rx="17.0" fill="#FFF6E5" stroke="#B8791B" stroke-width="2"/>
+<text x="1156.0" y="64.2" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="15.0" fill="#B8791B" font-weight="700" text-anchor="middle">阶段三</text>
+<text x="64.0" y="697.3" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="13.0" fill="#5B6270" text-anchor="start">msprobe KVCache 可视化设计 · §5.1 / §5.2</text>
+<text x="1216.0" y="697.3" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="13.0" fill="#5B6270" text-anchor="end">07 / 10</text>
+<rect x="64.0" y="222.0" width="252.0" height="150.0" rx="14.0" fill="#FFF6E5" stroke="#B8791B" stroke-width="2"/>
+<circle cx="98.0" cy="256.0" r="15.0" fill="#B8791B" stroke="none" stroke-width="0"/>
+<text x="98.0" y="260.9" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="14.0" fill="#FFFFFF" font-weight="700" text-anchor="middle">1</text>
+<text x="122.0" y="254.1" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="17.0" fill="#B8791B" font-weight="700" text-anchor="start">统计原语</text>
+<text x="86.0" y="298.5" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="15.0" fill="#1F2430" text-anchor="start">stats_of / rms / NaN</text>
+<text x="86.0" y="321.0" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="15.0" fill="#1F2430" text-anchor="start">heat 32×32 / b64 缩略</text>
+<rect x="364.0" y="222.0" width="252.0" height="150.0" rx="14.0" fill="#FFF6E5" stroke="#B8791B" stroke-width="2"/>
+<circle cx="398.0" cy="256.0" r="15.0" fill="#B8791B" stroke="none" stroke-width="0"/>
+<text x="398.0" y="260.9" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="14.0" fill="#FFFFFF" font-weight="700" text-anchor="middle">2</text>
+<text x="422.0" y="254.1" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="17.0" fill="#B8791B" font-weight="700" text-anchor="start">组装领域模型</text>
+<text x="386.0" y="298.5" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="15.0" fill="#1F2430" text-anchor="start">pools[L]：shape · stats</text>
+<text x="386.0" y="321.0" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="15.0" fill="#1F2430" text-anchor="start">heat · rows_written</text>
+<rect x="664.0" y="222.0" width="252.0" height="150.0" rx="14.0" fill="#FFF6E5" stroke="#B8791B" stroke-width="2"/>
+<circle cx="698.0" cy="256.0" r="15.0" fill="#B8791B" stroke="none" stroke-width="0"/>
+<text x="698.0" y="260.9" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="14.0" fill="#FFFFFF" font-weight="700" text-anchor="middle">3</text>
+<text x="722.0" y="254.1" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="17.0" fill="#B8791B" font-weight="700" text-anchor="start">归档 step{N}.json</text>
+<text x="686.0" y="298.5" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="15.0" fill="#1F2430" text-anchor="start">kv_datasets_root/msprobe</text>
+<text x="686.0" y="321.0" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="15.0" fill="#1F2430" text-anchor="start">manifest 仅登记索引</text>
+<rect x="964.0" y="222.0" width="252.0" height="150.0" rx="14.0" fill="#FFF6E5" stroke="#B8791B" stroke-width="2"/>
+<circle cx="998.0" cy="256.0" r="15.0" fill="#B8791B" stroke="none" stroke-width="0"/>
+<text x="998.0" y="260.9" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="14.0" fill="#FFFFFF" font-weight="700" text-anchor="middle">4</text>
+<text x="1022.0" y="254.1" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="17.0" fill="#B8791B" font-weight="700" text-anchor="start">verify E 组</text>
+<text x="986.0" y="298.5" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="15.0" fill="#1F2430" text-anchor="start">挑出完备性 · 重建一致</text>
+<text x="986.0" y="321.0" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="15.0" fill="#1F2430" text-anchor="start">slot 值域 · step0 零区</text>
+<line x1="316.0" y1="297.0" x2="364.0" y2="297.0" stroke="#C7CCD6" stroke-width="2" marker-end="url(#arC7CCD6)"/>
+<line x1="616.0" y1="297.0" x2="664.0" y2="297.0" stroke="#C7CCD6" stroke-width="2" marker-end="url(#arC7CCD6)"/>
+<line x1="916.0" y1="297.0" x2="964.0" y2="297.0" stroke="#C7CCD6" stroke-width="2" marker-end="url(#arC7CCD6)"/>
+<rect x="140.0" y="414.0" width="150.0" height="44.0" rx="22.0" fill="#F5F7FA" stroke="none" stroke-width="0"/>
+<text x="215.0" y="441.1" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#1F2430" text-anchor="middle">rms</text>
+<rect x="310.0" y="414.0" width="150.0" height="44.0" rx="22.0" fill="#F5F7FA" stroke="none" stroke-width="0"/>
+<text x="385.0" y="441.1" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#1F2430" text-anchor="middle">nan_pct</text>
+<rect x="480.0" y="414.0" width="150.0" height="44.0" rx="22.0" fill="#F5F7FA" stroke="none" stroke-width="0"/>
+<text x="555.0" y="441.1" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#1F2430" text-anchor="middle">min / max</text>
+<rect x="650.0" y="414.0" width="150.0" height="44.0" rx="22.0" fill="#F5F7FA" stroke="none" stroke-width="0"/>
+<text x="725.0" y="441.1" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="14.5" fill="#1F2430" text-anchor="middle">heat 32×32</text>
+<rect x="820.0" y="414.0" width="150.0" height="44.0" rx="22.0" fill="#F5F7FA" stroke="none" stroke-width="0"/>
+<text x="895.0" y="441.1" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="14.5" fill="#1F2430" text-anchor="middle">b64f32 缩略</text>
+<rect x="990.0" y="414.0" width="150.0" height="44.0" rx="22.0" fill="#F5F7FA" stroke="none" stroke-width="0"/>
+<text x="1065.0" y="441.1" font-family="Consolas, 'Courier New', monospace" font-size="14.5" fill="#1F2430" text-anchor="middle">rows_written</text>
+<text x="64.0" y="512.7" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="15.5" fill="#5B6270" text-anchor="start">体积控制：归档只落统计 / 热图 / 缩略与行索引；原始 .pt 留在实验区按需加载（§9 R2）</text>
+</svg>

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img">
+<title>总体管线：四阶段数据链路</title>
+<desc>从 msprobe 算子级 dump 到逐 step 可视化，全程零代码插桩</desc>
+<rect width="1280" height="720" fill="#FFFFFF"/>
+<defs>
+<marker id="arC7CCD6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#C7CCD6"/></marker>
+</defs>
+<text x="64.0" y="70.1" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="38.0" fill="#1F2430" font-weight="700" text-anchor="start">总体管线：四阶段数据链路</text>
+<text x="64.0" y="111.1" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="18.0" fill="#5B6270" text-anchor="start">从 msprobe 算子级 dump 到逐 step 可视化，全程零代码插桩</text>
+<rect x="1096.0" y="42.0" width="120.0" height="34.0" rx="17.0" fill="#EAF2FD" stroke="#2F6DB5" stroke-width="2"/>
+<text x="1156.0" y="64.2" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="15.0" fill="#2F6DB5" font-weight="700" text-anchor="middle">总览</text>
+<text x="64.0" y="697.3" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="13.0" fill="#5B6270" text-anchor="start">msprobe KVCache 可视化设计 · §2</text>
+<text x="1216.0" y="697.3" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="13.0" fill="#5B6270" text-anchor="end">03 / 10</text>
+<rect x="64.0" y="168.0" width="250.0" height="250.0" rx="16.0" fill="#EAF2FD" stroke="#2F6DB5" stroke-width="2"/>
+<circle cx="102.0" cy="206.0" r="18.0" fill="#2F6DB5" stroke="none" stroke-width="0"/>
+<text x="102.0" y="211.9" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="17.0" fill="#FFFFFF" font-weight="700" text-anchor="middle">①</text>
+<text x="84.0" y="248.1" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="19.0" fill="#2F6DB5" font-weight="700" text-anchor="start">采集 · msprobe dump</text>
+<text x="84.0" y="289.6" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="16.0" fill="#1F2430" text-anchor="start">起服挂 tensor hook</text>
+<text x="84.0" y="313.6" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="16.0" fill="#1F2430" text-anchor="start">逐 token 发判定请求</text>
+<text x="84.0" y="337.6" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="16.0" fill="#1F2430" text-anchor="start">逐 step 落盘算子 I/O</text>
+<line x1="314.0" y1="293.0" x2="364.7" y2="293.0" stroke="#C7CCD6" stroke-width="2" marker-end="url(#arC7CCD6)"/>
+<rect x="364.7" y="168.0" width="250.0" height="250.0" rx="16.0" fill="#EAF7EE" stroke="#2E8B57" stroke-width="2"/>
+<circle cx="402.7" cy="206.0" r="18.0" fill="#2E8B57" stroke="none" stroke-width="0"/>
+<text x="402.7" y="211.9" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="17.0" fill="#FFFFFF" font-weight="700" text-anchor="middle">②</text>
+<text x="384.7" y="248.1" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="19.0" fill="#2E8B57" font-weight="700" text-anchor="start">挑取 · 算子 I/O 解析</text>
+<text x="384.7" y="289.6" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="16.0" fill="#1F2430" text-anchor="start">按算子名 + 槽位挑池</text>
+<text x="384.7" y="313.6" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="16.0" fill="#1F2430" text-anchor="start">校验形状与值域</text>
+<text x="384.7" y="337.6" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="16.0" fill="#1F2430" text-anchor="start">重建「写入后」池</text>
+<line x1="614.7" y1="293.0" x2="665.3" y2="293.0" stroke="#C7CCD6" stroke-width="2" marker-end="url(#arC7CCD6)"/>
+<rect x="665.3" y="168.0" width="250.0" height="250.0" rx="16.0" fill="#FFF6E5" stroke="#B8791B" stroke-width="2"/>
+<circle cx="703.3" cy="206.0" r="18.0" fill="#B8791B" stroke="none" stroke-width="0"/>
+<text x="703.3" y="211.9" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="17.0" fill="#FFFFFF" font-weight="700" text-anchor="middle">③</text>
+<text x="685.3" y="248.1" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="19.0" fill="#B8791B" font-weight="700" text-anchor="start">归档 · 后端处理</text>
+<text x="685.3" y="289.6" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="16.0" fill="#1F2430" text-anchor="start">importer 统计压缩</text>
+<text x="685.3" y="313.6" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="16.0" fill="#1F2430" text-anchor="start">step{N}.json 归档</text>
+<text x="685.3" y="337.6" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="16.0" fill="#1F2430" text-anchor="start">manifest 登记 + 校验</text>
+<line x1="915.3" y1="293.0" x2="966.0" y2="293.0" stroke="#C7CCD6" stroke-width="2" marker-end="url(#arC7CCD6)"/>
+<rect x="966.0" y="168.0" width="250.0" height="250.0" rx="16.0" fill="#F5EEFA" stroke="#6D4B94" stroke-width="2"/>
+<circle cx="1004.0" cy="206.0" r="18.0" fill="#6D4B94" stroke="none" stroke-width="0"/>
+<text x="1004.0" y="211.9" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="17.0" fill="#FFFFFF" font-weight="700" text-anchor="middle">④</text>
+<text x="986.0" y="248.1" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="19.0" fill="#6D4B94" font-weight="700" text-anchor="start">展示 · 前端可视化</text>
+<text x="986.0" y="289.6" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="16.0" fill="#1F2430" text-anchor="start">第 9 个 tab</text>
+<text x="986.0" y="313.6" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="16.0" fill="#1F2430" text-anchor="start">step 时间轴回放</text>
+<text x="986.0" y="337.6" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="16.0" fill="#1F2430" text-anchor="start">热图 + 块占用网格</text>
+<text x="640.0" y="463.2" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="16.0" fill="#5B6270" text-anchor="middle">交接物：算子 dump（.pt） → 逐层逐池领域模型 → 归档 JSON（step{N}.json）</text>
+<rect x="264.0" y="502.0" width="170.0" height="42.0" rx="21.0" fill="#F5F7FA" stroke="none" stroke-width="0"/>
+<text x="349.0" y="528.2" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="15.0" fill="#1F2430" text-anchor="middle">零代码插桩</text>
+<rect x="458.0" y="502.0" width="170.0" height="42.0" rx="21.0" fill="#F5F7FA" stroke="none" stroke-width="0"/>
+<text x="543.0" y="528.2" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="15.0" fill="#1F2430" text-anchor="middle">逐 step 可观测</text>
+<rect x="652.0" y="502.0" width="170.0" height="42.0" rx="21.0" fill="#F5F7FA" stroke="none" stroke-width="0"/>
+<text x="737.0" y="528.2" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="15.0" fill="#1F2430" text-anchor="middle">与五场景并行</text>
+<rect x="846.0" y="502.0" width="170.0" height="42.0" rx="21.0" fill="#F5F7FA" stroke="none" stroke-width="0"/>
+<text x="931.0" y="528.2" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="15.0" fill="#1F2430" text-anchor="middle">文件式归档</text>
+</svg>

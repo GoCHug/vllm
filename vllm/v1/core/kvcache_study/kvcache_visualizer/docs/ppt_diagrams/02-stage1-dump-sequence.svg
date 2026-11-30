@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img">
+<title>阶段一 · msprobe dump 时序</title>
+<desc>按调度步切目录：算子 I/O 逐 step 落盘（tensor 模式，实测 step0..9）</desc>
+<rect width="1280" height="720" fill="#FFFFFF"/>
+<defs>
+<marker id="ar2F6DB5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2F6DB5"/></marker>
+</defs>
+<text x="64.0" y="70.1" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="38.0" fill="#1F2430" font-weight="700" text-anchor="start">阶段一 · msprobe dump 时序</text>
+<text x="64.0" y="111.1" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="18.0" fill="#5B6270" text-anchor="start">按调度步切目录：算子 I/O 逐 step 落盘（tensor 模式，实测 step0..9）</text>
+<rect x="1096.0" y="42.0" width="120.0" height="34.0" rx="17.0" fill="#EAF2FD" stroke="#2F6DB5" stroke-width="2"/>
+<text x="1156.0" y="64.2" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="15.0" fill="#2F6DB5" font-weight="700" text-anchor="middle">阶段一</text>
+<text x="64.0" y="697.3" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="13.0" fill="#5B6270" text-anchor="start">msprobe KVCache 可视化设计 · §3.2</text>
+<text x="1216.0" y="697.3" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="13.0" fill="#5B6270" text-anchor="end">04 / 10</text>
+<rect x="75.0" y="158.0" width="210.0" height="52.0" rx="10.0" fill="#EAF2FD" stroke="#2F6DB5" stroke-width="2"/>
+<text x="180.0" y="189.6" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="16.0" fill="#2F6DB5" font-weight="700" text-anchor="middle">运维 / 脚本</text>
+<line x1="180.0" y1="210.0" x2="180.0" y2="566.0" stroke="#C7CCD6" stroke-width="1.5" stroke-dasharray="6 6"/>
+<rect x="395.0" y="158.0" width="210.0" height="52.0" rx="10.0" fill="#EAF2FD" stroke="#2F6DB5" stroke-width="2"/>
+<text x="500.0" y="189.6" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="16.0" fill="#2F6DB5" font-weight="700" text-anchor="middle">vLLM 服务（NPU）</text>
+<line x1="500.0" y1="210.0" x2="500.0" y2="566.0" stroke="#C7CCD6" stroke-width="1.5" stroke-dasharray="6 6"/>
+<rect x="715.0" y="158.0" width="210.0" height="52.0" rx="10.0" fill="#EAF2FD" stroke="#2F6DB5" stroke-width="2"/>
+<text x="820.0" y="189.6" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="16.0" fill="#2F6DB5" font-weight="700" text-anchor="middle">msprobe（tensor）</text>
+<line x1="820.0" y1="210.0" x2="820.0" y2="566.0" stroke="#C7CCD6" stroke-width="1.5" stroke-dasharray="6 6"/>
+<rect x="1015.0" y="158.0" width="210.0" height="52.0" rx="10.0" fill="#EAF2FD" stroke="#2F6DB5" stroke-width="2"/>
+<text x="1120.0" y="189.6" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="16.0" fill="#2F6DB5" font-weight="700" text-anchor="middle">dump 目录</text>
+<line x1="1120.0" y1="210.0" x2="1120.0" y2="566.0" stroke="#C7CCD6" stroke-width="1.5" stroke-dasharray="6 6"/>
+<line x1="180.0" y1="276.0" x2="500.0" y2="276.0" stroke="#2F6DB5" stroke-width="2.2" marker-end="url(#ar2F6DB5)"/>
+<text x="340.0" y="242.5" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="14.5" fill="#5B6270" text-anchor="middle">start_tensor_{1024,2048}.sh 起服</text>
+<text x="340.0" y="261.3" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="14.5" fill="#5B6270" text-anchor="middle">（挂 tensor hook）</text>
+<line x1="180.0" y1="322.0" x2="500.0" y2="322.0" stroke="#2F6DB5" stroke-width="2.2" marker-end="url(#ar2F6DB5)"/>
+<text x="340.0" y="302.2" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="15.0" fill="#5B6270" text-anchor="middle">curl 固定判定请求</text>
+<rect x="432.0" y="352.0" width="748.0" height="206.0" rx="12.0" fill="none" stroke="#B8791B" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="446.0" y="375.3" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="14.0" fill="#B8791B" font-weight="700" text-anchor="start">loop 每个调度 step（step0..N）</text>
+<line x1="500.0" y1="424.0" x2="820.0" y2="424.0" stroke="#2F6DB5" stroke-width="2.2" marker-end="url(#ar2F6DB5)"/>
+<text x="660.0" y="406.2" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="15.0" fill="#5B6270" text-anchor="middle">hook 拦截 attn 后端算子</text>
+<line x1="820.0" y1="478.0" x2="1120.0" y2="478.0" stroke="#2F6DB5" stroke-width="2.2" marker-end="url(#ar2F6DB5)"/>
+<text x="970.0" y="448.0" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="14.0" fill="#5B6270" text-anchor="middle">逐算子落盘 kwargs 张量</text>
+<text x="970.0" y="466.2" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="14.0" fill="#5B6270" text-anchor="middle">（写入前快照）</text>
+<rect x="64.0" y="586.0" width="1152.0" height="52.0" rx="12.0" fill="#F5F7FA" stroke="none" stroke-width="0"/>
+<text x="88.0" y="616.9" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="14.0" fill="#5B6270" text-anchor="start">vLLM 侧执行 reshape_and_cache / causal_conv1d / paged_attention；step0..9 各 66+ 个算子 dump</text>
+</svg>

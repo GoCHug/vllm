@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img">
+<title>阶段三 · importer 数据流（1/2）</title>
+<desc>从 dump 目录到「写入后」池：扫描 · 分类 · 读取 · 重建</desc>
+<rect width="1280" height="720" fill="#FFFFFF"/>
+<defs>
+<marker id="arC7CCD6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#C7CCD6"/></marker>
+</defs>
+<text x="64.0" y="70.1" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="38.0" fill="#1F2430" font-weight="700" text-anchor="start">阶段三 · importer 数据流（1/2）</text>
+<text x="64.0" y="111.1" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="18.0" fill="#5B6270" text-anchor="start">从 dump 目录到「写入后」池：扫描 · 分类 · 读取 · 重建</text>
+<rect x="1096.0" y="42.0" width="120.0" height="34.0" rx="17.0" fill="#FFF6E5" stroke="#B8791B" stroke-width="2"/>
+<text x="1156.0" y="64.2" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="15.0" fill="#B8791B" font-weight="700" text-anchor="middle">阶段三</text>
+<text x="64.0" y="697.3" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="13.0" fill="#5B6270" text-anchor="start">msprobe KVCache 可视化设计 · §5.1</text>
+<text x="1216.0" y="697.3" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="13.0" fill="#5B6270" text-anchor="end">06 / 10</text>
+<rect x="64.0" y="222.0" width="252.0" height="150.0" rx="14.0" fill="#FFF6E5" stroke="#B8791B" stroke-width="2"/>
+<circle cx="98.0" cy="256.0" r="15.0" fill="#B8791B" stroke="none" stroke-width="0"/>
+<text x="98.0" y="260.9" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="14.0" fill="#FFFFFF" font-weight="700" text-anchor="middle">1</text>
+<text x="122.0" y="254.1" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="17.0" fill="#B8791B" font-weight="700" text-anchor="start">扫描 dump 目录</text>
+<text x="86.0" y="298.5" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="15.0" fill="#1F2430" text-anchor="start">tensor/{run}/step{N}</text>
+<text x="86.0" y="321.0" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="15.0" fill="#1F2430" text-anchor="start">/rank0/dump_tensor_data</text>
+<rect x="364.0" y="222.0" width="252.0" height="150.0" rx="14.0" fill="#FFF6E5" stroke="#B8791B" stroke-width="2"/>
+<circle cx="398.0" cy="256.0" r="15.0" fill="#B8791B" stroke="none" stroke-width="0"/>
+<text x="398.0" y="260.9" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="14.0" fill="#FFFFFF" font-weight="700" text-anchor="middle">2</text>
+<text x="422.0" y="254.1" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="17.0" fill="#B8791B" font-weight="700" text-anchor="start">文件名正则分类</text>
+<text x="386.0" y="298.5" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="15.0" fill="#1F2430" text-anchor="start">按算子族 + 槽位</text>
+<text x="386.0" y="321.0" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="15.0" fill="#1F2430" text-anchor="start">归入 attn / gdn 通道</text>
+<rect x="664.0" y="222.0" width="252.0" height="150.0" rx="14.0" fill="#FFF6E5" stroke="#B8791B" stroke-width="2"/>
+<circle cx="698.0" cy="256.0" r="15.0" fill="#B8791B" stroke="none" stroke-width="0"/>
+<text x="698.0" y="260.9" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="14.0" fill="#FFFFFF" font-weight="700" text-anchor="middle">3</text>
+<text x="722.0" y="254.1" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="17.0" fill="#B8791B" font-weight="700" text-anchor="start">torch.load（CPU）</text>
+<text x="686.0" y="298.5" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="15.0" fill="#1F2430" text-anchor="start">按目录读取 .pt</text>
+<text x="686.0" y="321.0" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="15.0" fill="#1F2430" text-anchor="start">只取所需槽位</text>
+<rect x="964.0" y="222.0" width="252.0" height="150.0" rx="14.0" fill="#FFF6E5" stroke="#B8791B" stroke-width="2"/>
+<circle cx="998.0" cy="256.0" r="15.0" fill="#B8791B" stroke="none" stroke-width="0"/>
+<text x="998.0" y="260.9" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="14.0" fill="#FFFFFF" font-weight="700" text-anchor="middle">4</text>
+<text x="1022.0" y="254.1" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="17.0" fill="#B8791B" font-weight="700" text-anchor="start">重建 + 断言</text>
+<text x="986.0" y="298.5" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="15.0" fill="#1F2430" text-anchor="start">写前快照 → 写入后池</text>
+<text x="986.0" y="321.0" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="15.0" fill="#1F2430" text-anchor="start">§4.4 断言即时校验</text>
+<line x1="316.0" y1="297.0" x2="364.0" y2="297.0" stroke="#C7CCD6" stroke-width="2" marker-end="url(#arC7CCD6)"/>
+<line x1="616.0" y1="297.0" x2="664.0" y2="297.0" stroke="#C7CCD6" stroke-width="2" marker-end="url(#arC7CCD6)"/>
+<line x1="916.0" y1="297.0" x2="964.0" y2="297.0" stroke="#C7CCD6" stroke-width="2" marker-end="url(#arC7CCD6)"/>
+<rect x="64.0" y="418.0" width="1152.0" height="58.0" rx="10.0" fill="#F5F7FA" stroke="none" stroke-width="0"/>
+<text x="86.0" y="451.9" font-family="Consolas, 'Courier New', monospace" font-size="14.0" fill="#1F2430" text-anchor="start">step1/rank0/dump_tensor_data/NPU._npu_reshape_and_cache.0.forward.kwargs.key_cache.pt</text>
+<text x="64.0" y="515.2" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="16.0" fill="#5B6270" text-anchor="start">输出：逐 step · 逐层 · 逐池的领域模型（内存 dict），交给下一阶段统计与归档</text>
+</svg>

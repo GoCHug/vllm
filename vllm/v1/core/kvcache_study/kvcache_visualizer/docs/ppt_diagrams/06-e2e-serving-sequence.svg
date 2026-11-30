@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img">
+<title>端到端取数：serve 懒加载 → 前端渲染</title>
+<desc>按需触发 importer 重建，后端只回 stats / heat / 行索引，前端渲染 step 时间轴</desc>
+<rect width="1280" height="720" fill="#FFFFFF"/>
+<defs>
+<marker id="ar6D4B94" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6D4B94"/></marker>
+</defs>
+<text x="64.0" y="70.1" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="38.0" fill="#1F2430" font-weight="700" text-anchor="start">端到端取数：serve 懒加载 → 前端渲染</text>
+<text x="64.0" y="111.1" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="18.0" fill="#5B6270" text-anchor="start">按需触发 importer 重建，后端只回 stats / heat / 行索引，前端渲染 step 时间轴</text>
+<rect x="1066.0" y="42.0" width="150.0" height="34.0" rx="17.0" fill="#F5EEFA" stroke="#6D4B94" stroke-width="2"/>
+<text x="1141.0" y="64.2" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="15.0" fill="#6D4B94" font-weight="700" text-anchor="middle">阶段三 / 四</text>
+<text x="64.0" y="697.3" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="13.0" fill="#5B6270" text-anchor="start">msprobe KVCache 可视化设计 · §5.4 / §6.2</text>
+<text x="1216.0" y="697.3" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="13.0" fill="#5B6270" text-anchor="end">08 / 10</text>
+<rect x="125.0" y="158.0" width="230.0" height="52.0" rx="10.0" fill="#F5EEFA" stroke="#6D4B94" stroke-width="2"/>
+<text x="240.0" y="189.6" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="16.0" fill="#6D4B94" font-weight="700" text-anchor="middle">前端 Vue（第 9 tab）</text>
+<line x1="240.0" y1="210.0" x2="240.0" y2="566.0" stroke="#C7CCD6" stroke-width="1.5" stroke-dasharray="6 6"/>
+<rect x="525.0" y="158.0" width="230.0" height="52.0" rx="10.0" fill="#F5EEFA" stroke="#6D4B94" stroke-width="2"/>
+<text x="640.0" y="189.6" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="16.0" fill="#6D4B94" font-weight="700" text-anchor="middle">FastAPI 后端</text>
+<line x1="640.0" y1="210.0" x2="640.0" y2="566.0" stroke="#C7CCD6" stroke-width="1.5" stroke-dasharray="6 6"/>
+<rect x="925.0" y="158.0" width="230.0" height="52.0" rx="10.0" fill="#F5EEFA" stroke="#6D4B94" stroke-width="2"/>
+<text x="1040.0" y="189.6" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="16.0" fill="#6D4B94" font-weight="700" text-anchor="middle">importer</text>
+<line x1="1040.0" y1="210.0" x2="1040.0" y2="566.0" stroke="#C7CCD6" stroke-width="1.5" stroke-dasharray="6 6"/>
+<line x1="240.0" y1="276.0" x2="640.0" y2="276.0" stroke="#6D4B94" stroke-width="2.2" marker-end="url(#ar6D4B94)"/>
+<text x="440.0" y="256.2" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="15.0" fill="#5B6270" text-anchor="middle">GET /api?scenario=msprobe&amp;step=N</text>
+<line x1="640.0" y1="348.0" x2="1040.0" y2="348.0" stroke="#6D4B94" stroke-width="2.2" marker-end="url(#ar6D4B94)"/>
+<text x="840.0" y="322.0" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="14.0" fill="#5B6270" text-anchor="middle">ensure_fresh：数据源签名变化</text>
+<text x="840.0" y="340.2" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="14.0" fill="#5B6270" text-anchor="middle">则重导该 step</text>
+<line x1="1040.0" y1="422.0" x2="640.0" y2="422.0" stroke="#6D4B94" stroke-width="2.2" marker-end="url(#ar6D4B94)"/>
+<text x="840.0" y="402.2" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="15.0" fill="#5B6270" text-anchor="middle">重建「写入后」池 + 统计</text>
+<line x1="640.0" y1="496.0" x2="240.0" y2="496.0" stroke="#6D4B94" stroke-width="2.2" marker-end="url(#ar6D4B94)"/>
+<text x="440.0" y="470.0" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="14.0" fill="#5B6270" text-anchor="middle">200 step{N}.json</text>
+<text x="440.0" y="488.2" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="14.0" fill="#5B6270" text-anchor="middle">（stats / heat / rows_written）</text>
+<rect x="64.0" y="584.0" width="1152.0" height="56.0" rx="12.0" fill="#F5F7FA" stroke="none" stroke-width="0"/>
+<text x="88.0" y="617.2" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="15.0" fill="#5B6270" text-anchor="start">前端渲染：热图 · 块占用网格 · hover 明细 · SIM↔REAL 对账徽章（第 9 个 tab）</text>
+</svg>

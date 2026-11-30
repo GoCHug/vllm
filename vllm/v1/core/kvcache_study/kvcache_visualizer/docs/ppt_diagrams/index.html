@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<title>msprobe KVCache 图表集 · 16:9</title>
+<style>
+  body { margin:0; padding:32px; background:#EEF1F6; font-family:"Microsoft YaHei",sans-serif; color:#1F2430; }
+  h1 { font-size:24px; margin:0 0 6px; }
+  p.note { color:#5B6270; font-size:13px; margin:0 0 24px; }
+  .grid { display:grid; grid-template-columns:repeat(2,1fr); gap:24px; }
+  figure { margin:0; background:#fff; border-radius:12px; padding:12px; box-shadow:0 1px 6px rgba(16,24,40,.08); }
+  img { width:100%; display:block; border-radius:8px; aspect-ratio:16/9; background:#fff; }
+  figcaption { padding:10px 4px 2px; font-size:14px; }
+  figcaption span { display:block; color:#5B6270; font-size:12px; margin-top:4px; }
+</style></head>
+<body>
+<h1>msprobe KVCache 可视化 · 图表集（16:9）</h1>
+<p class="note">矢量 SVG 独立文件；同名 PPTX 内为原生形状，可直接编辑。共 7 张图。</p>
+<div class="grid">
+  <figure><img src="01-pipeline-overview.svg" alt="总体管线：四阶段数据链路"><figcaption><b>总体管线：四阶段数据链路</b><span>从 msprobe 算子级 dump 到逐 step 可视化，全程零代码插桩</span></figcaption></figure>
+  <figure><img src="02-stage1-dump-sequence.svg" alt="阶段一 · msprobe dump 时序"><figcaption><b>阶段一 · msprobe dump 时序</b><span>按调度步切目录：算子 I/O 逐 step 落盘（tensor 模式，实测 step0..9）</span></figcaption></figure>
+  <figure><img src="03-stage2-extract-rebuild.svg" alt="阶段二 · 挑取物理张量并重建「写入后」池"><figcaption><b>阶段二 · 挑取物理张量并重建「写入后」池</b><span>文件名即元数据：按算子族与槽位挑出 K/V 池、slot 索引与 conv 状态，再按槽位重建快照</span></figcaption></figure>
+  <figure><img src="04-stage3-importer-1.svg" alt="阶段三 · importer 数据流（1/2）"><figcaption><b>阶段三 · importer 数据流（1/2）</b><span>从 dump 目录到「写入后」池：扫描 · 分类 · 读取 · 重建</span></figcaption></figure>
+  <figure><img src="05-stage3-importer-2.svg" alt="阶段三 · importer 数据流（2/2）"><figcaption><b>阶段三 · importer 数据流（2/2）</b><span>统计压缩并归档为逐 step JSON，manifest 只登记索引，verify 即时断言</span></figcaption></figure>
+  <figure><img src="06-e2e-serving-sequence.svg" alt="端到端取数：serve 懒加载 → 前端渲染"><figcaption><b>端到端取数：serve 懒加载 → 前端渲染</b><span>按需触发 importer 重建，后端只回 stats / heat / 行索引，前端渲染 step 时间轴</span></figcaption></figure>
+  <figure><img src="07-stage4-frontend.svg" alt="阶段四 · 前端可视化布局与对账"><figcaption><b>阶段四 · 前端可视化布局与对账</b><span>第 9 个 tab「msprobe 张量」：时间轴回放 + 逐池热图 + 块占用网格 + SIM↔REAL 对账</span></figcaption></figure>
+</div>
+</body></html>

@@ -32,29 +32,25 @@
 
 ## 2. 总体管线
 
+**图 2-1**　总体管线：四阶段数据链路（16:9 汇报版见 §10）
+
 ```mermaid
 flowchart LR
-    subgraph S1["阶段一 · msprobe dump（§3）"]
-        A1["start_tensor_1024/2048.sh 起服<br/>（msprobe tensor 模式 hook）"]
-        A1 --> A2["curl 逐 token 请求<br/>（调度步= dump step）"]
-        A2 --> A3["tensor/dump_tensor/{run}/step{N}/rank0/dump_tensor_data/<br/>算子.实例序.forward.kwargs.槽位.pt"]
-    end
-    subgraph S2["阶段二 · 算子 I/O 挑取（§4）"]
-        B1["按文件名匹配算子族与槽位"]
-        B1 --> B2["挑出 kvcache 物理张量<br/>key_cache / value_cache / slot_indices / conv_state"]
-        B2 --> B3["形状·dtype·值域校验<br/>+ 「写入后」池重建"]
-        B3 --> B4["逐 step · 逐层 · 逐池 领域模型"]
-    end
-    subgraph S3["阶段三 · 后端处理归档（§5）"]
-        C1["lib/msprobe_importer.py<br/>扫描 + torch.load + 重建"]
-        C1 --> C2["复用 tensor_reader 原语<br/>stats_of / heat_of / b64f32"]
-        C2 --> C3["export 至 kv_datasets_root/msprobe/<br/>+ manifest 登记 + verify E 组"]
-    end
-    subgraph S4["阶段四 · 前端可视化（§6）"]
-        D1["第 9 个 tab「msprobe 张量」"]
-        D1 --> D2["step 时间轴 + 层×池热图<br/>+ 块级占用网格 + hover 数值"]
-    end
-    S1 --> S2 --> S3 --> S4
+    A["<b>① 采集 · msprobe dump</b><br/>起服挂 tensor hook<br/>逐 token 请求 → 逐 step 落盘算子 I/O"]
+    B["<b>② 挑取 · 算子 I/O 解析</b><br/>按算子名 + 槽位挑出 K/V/conv 池<br/>校验形状值域 · 重建「写入后」池"]
+    C["<b>③ 归档 · 后端处理</b><br/>importer 统计压缩（rms / heat / 缩略）<br/>step{N}.json + manifest 登记"]
+    D["<b>④ 展示 · 前端可视化</b><br/>第 9 个 tab · step 时间轴回放<br/>层×池热图 + 块占用网格"]
+    A -- "算子 dump（.pt）" --> B
+    B -- "逐层逐池领域模型" --> C
+    C -- "归档 JSON" --> D
+    classDef s1 fill:#EAF2FD,stroke:#2F6DB5,stroke-width:2px,color:#123
+    classDef s2 fill:#EAF7EE,stroke:#2E8B57,stroke-width:2px,color:#123
+    classDef s3 fill:#FFF6E5,stroke:#B8791B,stroke-width:2px,color:#123
+    classDef s4 fill:#F6EDFA,stroke:#6D4B94,stroke-width:2px,color:#123
+    class A s1
+    class B s2
+    class C s3
+    class D s4
 ```
 
 阶段衔接：
@@ -84,6 +80,8 @@ msprobe 本配置按 **调度步** 切目录：`tensor/{1024,2048}_dump_tensor/s
 > **why kwargs 不是 input**：链路文档 §5.1 的槽位名按 `.input.*` 描述是按调用形参口语化记的；msprobe 实测落盘用 **kwargs 通道**（`…forward.kwargs.key_cache.pt`）——importer 文件名解析两通道都兼容，以实测为准。
 
 ### 3.2 dump 时序（mermaid）
+
+**图 3-1**　dump 时序：按调度步切目录，算子 I/O 逐 step 落盘（16:9 汇报版见 §10）
 
 ```mermaid
 sequenceDiagram
@@ -165,9 +163,21 @@ pool_v_after[rows] = ...                     # value 同理
 4. **零区锚**：step0（首个写入步之前）整池 |x| == 0；
 5. **conv/slot 对齐**：`cache_indices_opt` 与本步 GDN 状态写入行一致（0.8B 实测口径）。
 
+**图 4-1**　阶段二流程：从文件名挑取物理张量，重建「写入后」池并交叉核验（16:9 汇报版见 §10）
+
+```mermaid
+flowchart LR
+    A["文件名解析"] --> B["正则分类挑取"] --> C["挑出物理张量"]
+    C --> D["重建「写入后」池"] --> E["交叉核验"] --> F["领域模型"]
+    classDef pick fill:#EAF7EE,stroke:#2E8B57,stroke-width:1.5px,color:#123
+    class A,B,C,D,E,F pick
+```
+
 ## 5. 阶段三：后端处理解析
 
 ### 5.1 `lib/msprobe_importer.py` 数据流 mermaid
+
+**图 5-1**　importer 数据流（16:9 汇报版按「扫描挑取 / 统计归档」拆为两页，见 §10）
 
 ```mermaid
 flowchart TB
@@ -178,6 +188,10 @@ flowchart TB
     E --> F["领域模型 step{N}: {layer → pool → metadata}"]
     F --> G["写 kv_datasets_root/msprobe/{run}/step{N}.json"]
     F --> H["verify E 组即时断言"]
+    classDef prep fill:#EAF7EE,stroke:#2E8B57,stroke-width:1.5px,color:#123
+    classDef out fill:#FFF6E5,stroke:#B8791B,stroke-width:1.5px,color:#123
+    class A,B,C,D prep
+    class E,F,G,H out
 ```
 
 ### 5.2 归档 schema（`kv_datasets_root/msprobe/{run}/step{N}.json`）
@@ -205,6 +219,8 @@ manifest 侧：`scenarios.msprobe = {"runs": ["1024","2048"], "steps": N, "files
 
 ### 5.4 serve 懒加载时序（mermaid）
 
+**图 5-2**　serve 懒加载取数时序（16:9 汇报版见 §10）
+
 ```mermaid
 sequenceDiagram
     FE->>BE: GET /api/scenario=msprobe&step=N
@@ -229,12 +245,16 @@ sequenceDiagram
 
 ### 6.2 前端取数与渲染（mermaid）
 
+**图 6-1**　前端取数与渲染（16:9 汇报版见 §10）
+
 ```mermaid
 flowchart LR
     A["数据源探测：embedded / api / static（legacy.js 既有三模式）"] --> B["拉 msprobe manifest + 选中 step 的 step{N}.json"]
     B --> C["逐池热图(viridis) + 行×块占用位图"]
     C --> D["step 时间轴联动回放（前后 step diff 高亮新写入行）"]
     D --> E["SIM↔REAL 对账徽章 + 冲突日志"]
+    classDef fe fill:#F5EEFA,stroke:#6D4B94,stroke-width:1.5px,color:#123
+    class A,B,C,D,E fe
 ```
 
 ## 7. 目录结构 Delta
@@ -271,3 +291,21 @@ kvcache_experiment/qwen35/scripts/msprobe/tensor/   实验源（只读）
 | R4 | ssm 侧算子名未知（本批未出现） | ssm 池缺位 | P4 实测定名后接入；先按 shape `(nb,16,128,128)` 全局 grep |
 | R5 | 1024/2048 两组 dump 的 step 语义（对应调度步/token 数口径）沿 start_tensor 脚本未逐条核对 | step 轴对账错位 | 对齐 `0_qwen35_blocksize_full_record.md` 判定口径，E6 断言兜底 |
 | R6 | msprobe 版本差异（槽位通道 kwargs/input、命名正则） | importer 正则失配 | 两通道通吃 + manifest.uncovered 计数可见化 |
+
+## 10. 汇报图表资产（PPT）
+
+本文可视化元素已整理为 16:9 图表集，位于 `docs/ppt_diagrams/`：统一四阶段配色、去装饰、每图自带标题/副标题/脚注，复杂流程已拆分，脱离文档上下文亦可独立讲解。
+
+| 文件 | 内容 | 对应章节 |
+|---|---|---|
+| `ppt_diagrams/msprobe-kvcache-diagrams.pptx` | 10 页汇报版（封面 / 图表清单 / 7 张图 / 要点回顾），全部为原生形状，可直接编辑 | §2~§6 |
+| `ppt_diagrams/01-pipeline-overview.svg` | 总体管线：四阶段数据链路 | §2 |
+| `ppt_diagrams/02-stage1-dump-sequence.svg` | 阶段一：msprobe dump 时序 | §3.2 |
+| `ppt_diagrams/03-stage2-extract-rebuild.svg` | 阶段二：挑取物理张量并重建「写入后」池 | §4 |
+| `ppt_diagrams/04-stage3-importer-1.svg` | 阶段三：importer 数据流（1/2）扫描与挑取 | §5.1 |
+| `ppt_diagrams/05-stage3-importer-2.svg` | 阶段三：importer 数据流（2/2）统计与归档 | §5.1 / §5.2 |
+| `ppt_diagrams/06-e2e-serving-sequence.svg` | 端到端取数：serve 懒加载 → 前端渲染 | §5.4 / §6.2 |
+| `ppt_diagrams/07-stage4-frontend.svg` | 阶段四：前端可视化布局与对账 | §6.1 |
+| `ppt_diagrams/index.html` | 图表预览页（本地打开即可查看全部 7 张） | — |
+
+> SVG 为矢量图（1280×720），插入 PowerPoint 后可「转换为形状」逐元素编辑；PPTX 内的图表本身就是原生形状，可直接改字、改色、改版式，不会失真。
